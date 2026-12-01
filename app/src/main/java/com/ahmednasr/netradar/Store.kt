@@ -4,7 +4,7 @@ import android.content.ContentValues
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 data class Sample(val at:Long,val rx:Long,val tx:Long,val seconds:Long,val screenOff:Boolean)
-class Store(c:Context):SQLiteOpenHelper(c,"radar.db",2,null){
+class Store(c:Context):SQLiteOpenHelper(c,"radar.db",null,2){
  override fun onCreate(db:SQLiteDatabase){
   db.execSQL("CREATE TABLE samples(at INTEGER PRIMARY KEY,rx INTEGER,tx INTEGER,seconds INTEGER,off INTEGER)")
   db.execSQL("CREATE TABLE alerts(id INTEGER PRIMARY KEY AUTOINCREMENT,at INTEGER,message TEXT)")
